@@ -54,6 +54,7 @@
       margin: 0 auto;
     }
 
+    /* Header & Language Toggle */
     header {
       position: sticky;
       top: 0;
@@ -116,6 +117,7 @@
       color: var(--navy-dark);
     }
 
+    /* Hero */
     .hero {
       background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, #1c3b6e 100%);
       color: #fff;
@@ -230,6 +232,7 @@
       margin-top: 4px;
     }
 
+    /* Sections */
     section {
       padding: 64px 0;
     }
@@ -290,6 +293,7 @@
       font-size: 0.94rem;
     }
 
+    /* Videos */
     .video-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -298,26 +302,12 @@
       box-shadow: var(--shadow);
     }
 
-    .video-box {
-      position: relative;
-      background: #0b1320;
-    }
-
     .video-card video {
       width: 100%;
       height: 240px;
       object-fit: cover;
       background: #000;
       display: block;
-    }
-
-    .video-err {
-      display: none;
-      padding: 12px 14px;
-      font-size: 0.82rem;
-      color: #fca5a5;
-      background: #2a1014;
-      border-top: 1px solid rgba(252, 165, 165, 0.25);
     }
 
     .video-body {
@@ -335,6 +325,7 @@
       font-size: 0.9rem;
     }
 
+    /* Coverage & Contact */
     .coverage-box {
       background: var(--card);
       border: 1px solid var(--border);
@@ -362,6 +353,7 @@
       border-bottom: none;
     }
 
+    /* Footer */
     footer {
       background: var(--navy-dark);
       color: #cbd5e1;
@@ -370,6 +362,7 @@
       font-size: 0.9rem;
     }
 
+    /* Floating WhatsApp Button */
     .float-wa {
       position: fixed;
       bottom: 20px;
@@ -424,6 +417,7 @@
       </div>
 
       <div class="profile-card">
+        <!-- Mamoo ki tasveer ka file name yahan set hai -->
         <img src="WhatsApp Image 2026-12-25 at 15.22.00.jpeg" alt="Eng. Abu Ahmad" />
         <div class="profile-name" data-i18n="profileName">Eng. Abu Ahmad</div>
         <div class="profile-loc" data-i18n="profileLoc">Dammam, Kingdom of Saudi Arabia</div>
@@ -481,12 +475,7 @@
 
       <div class="grid-3">
         <div class="video-card">
-          <div class="video-box">
-            <video controls playsinline preload="metadata">
-              <source src="video_3.mp4" type="video/mp4">
-            </video>
-            <div class="video-err" data-err-for="video_3.mp4">File not found or unsupported format: video_3.mp4</div>
-          </div>
+          <video controls preload="metadata" src="WhatsApp Video 2026-12-25 at 15.15.48.mp4"></video>
           <div class="video-body">
             <h3 data-i18n="v1Title">Gypsum Ceiling & Electrical Points</h3>
             <p data-i18n="v1Desc">Ceiling gypsum work and electrical wiring routing on site.</p>
@@ -494,12 +483,7 @@
         </div>
 
         <div class="video-card">
-          <div class="video-box">
-            <video controls playsinline preload="metadata">
-              <source src="video_2.mp4" type="video/mp4">
-            </video>
-            <div class="video-err" data-err-for="video_2.mp4">File not found or unsupported format: video_2.mp4</div>
-          </div>
+          <video controls preload="metadata" src="WhatsApp Video 2026-12-25 at 15.15.58.mp4"></video>
           <div class="video-body">
             <h3 data-i18n="v2Title">Kitchen, Laundry & Bathroom Plumbing</h3>
             <p data-i18n="v2Desc">Drainage, water supply pipes, mixers, and heater connections.</p>
@@ -507,12 +491,7 @@
         </div>
 
         <div class="video-card">
-          <div class="video-box">
-            <video controls playsinline preload="metadata">
-              <source src="video_1.mp4" type="video/mp4">
-            </video>
-            <div class="video-err" data-err-for="video_1.mp4">File not found or unsupported format: video_1.mp4</div>
-          </div>
+          <video controls preload="metadata" src="WhatsApp Video 2026-12-25 at 15.17.29.mp4"></video>
           <div class="video-body">
             <h3 data-i18n="v3Title">Roof Waterproofing Coating</h3>
             <p data-i18n="v3Desc">Applying protective waterproofing coating on roof surfaces in Dammam.</p>
@@ -724,21 +703,6 @@
       btn.addEventListener("click", () => {
         setLanguage(btn.getAttribute("data-lang"));
       });
-    });
-
-    document.querySelectorAll(".video-card video").forEach((vid) => {
-      const srcEl = vid.querySelector("source");
-      const fileName = srcEl ? srcEl.getAttribute("src") : "";
-      const errBox = vid.parentElement.querySelector(".video-err");
-      vid.addEventListener("error", () => {
-        if (errBox) errBox.style.display = "block";
-      }, true);
-      if (srcEl) {
-        srcEl.addEventListener("error", () => {
-          if (errBox) errBox.style.display = "block";
-        });
-      }
-      vid.dataset.file = fileName;
     });
 
     setLanguage("en");
