@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eng. Abu Ahmad | Dammam Maintenance & Restoration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0f2342;
+      --navy-dark: #09162b;
+      --gold: #c89b3c;
+      --gold-light: #e5be6a;
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1b2430;
+      --muted: #5c6878;
+      --border: #e2e8f0;
+      --whatsapp: #16a34a;
+      --whatsapp-hover: #15803d;
+      --shadow: 0 12px 30px rgba(15, 35, 66, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    body.lang-ar {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body.lang-ur {
+      font-family: 'Noto Nastaliq Urdu', 'Plus Jakarta Sans', sans-serif;
+      line-height: 2.1;
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(15, 35, 66, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      letter-spacing: 0.3px;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px;
+      border-radius: 999px;
+      gap: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--gold);
+      color: var(--navy-dark);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, #1c3b6e 100%);
+      color: #fff;
+      padding: 58px 0 66px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(200, 155, 60, 0.18);
+      border: 1px solid rgba(229, 190, 106, 0.45);
+      color: var(--gold-light);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+      line-height: 1.25;
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+
+    body.lang-ur .hero h1 {
+      line-height: 1.85;
+    }
+
+    .hero p {
+      color: #dbe4f0;
+      font-size: 1rem;
+      margin-bottom: 26px;
+      max-width: 620px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-wa {
+      background: var(--whatsapp);
+      color: #fff;
+    }
+
+    .btn-wa:hover {
+      background: var(--whatsapp-hover);
+    }
+
+    .btn-call {
+      background: var(--gold);
+      color: var(--navy-dark);
+    }
+
+    .btn-call:hover {
+      background: var(--gold-light);
+    }
+
+    .profile-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .profile-card img {
+      width: 100%;
+      max-height: 330px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .profile-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .profile-loc {
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      margin-top: 4px;
+    }
+
+    section {
+      padding: 64px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 40px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+      color: var(--navy);
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .section-head p {
+      color: var(--muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(200, 155, 60, 0.16);
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      color: var(--navy);
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .video-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .video-box {
+      position: relative;
+      background: #0b1320;
+    }
+
+    .video-card video {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      background: #000;
+      display: block;
+    }
+
+    .video-err {
+      display: none;
+      padding: 12px 14px;
+      font-size: 0.82rem;
+      color: #fca5a5;
+      background: #2a1014;
+      border-top: 1px solid rgba(252, 165, 165, 0.25);
+    }
+
+    .video-body {
+      padding: 18px;
+    }
+
+    .video-body h3 {
+      color: var(--navy);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .video-body p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .coverage-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .info-list {
+      list-style: none;
+      margin-top: 14px;
+    }
+
+    .info-list li {
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.95rem;
+    }
+
+    .info-list li:last-child {
+      border-bottom: none;
+    }
+
+    footer {
+      background: var(--navy-dark);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 24px 0 84px;
+      font-size: 0.9rem;
+    }
+
+    .float-wa {
+      position: fixed;
+      bottom: 20px;
+      inset-inline-end: 20px;
+      z-index: 1200;
+      background: var(--whatsapp);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .coverage-box {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="lang-en">
+  <header>
+    <div class="container nav-wrap">
+      <div class="brand">
+        <span class="brand-title" data-i18n="brandTitle">ENG. ABU AHMAD</span>
+        <span class="brand-sub" data-i18n="brandSub">All Dammam • Maintenance & Restoration</span>
+      </div>
+
+      <div class="lang-toggle" role="group" aria-label="Language Switcher">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ur">اردو</button>
+        <button type="button" class="lang-btn" data-lang="ar">العربية</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge" data-i18n="badge">Dammam, Saudi Arabia • Full City Coverage</span>
+        <h1 data-i18n="heroTitle">Reliable Electrical, Plumbing, Ceramic, AC & Restoration in Dammam</h1>
+        <p data-i18n="heroDesc">Direct, hands-on home and commercial maintenance across all of Dammam—from gypsum and electrical wiring to water supply/drainage piping and roof waterproofing.</p>
+        <div class="cta-row">
+          <a class="btn btn-wa" href="https://wa.me/966597889019" target="_blank" rel="noopener" data-i18n="waBtn">WhatsApp Now</a>
+          <a class="btn btn-call" href="tel:+966597889019" data-i18n="callBtn">Call +966 59 788 9019</a>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <img src="WhatsApp Image 2026-12-25 at 15.22.00.jpeg" alt="Eng. Abu Ahmad" />
+        <div class="profile-name" data-i18n="profileName">Eng. Abu Ahmad</div>
+        <div class="profile-loc" data-i18n="profileLoc">Dammam, Kingdom of Saudi Arabia</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="servicesTitle">Core Services</h2>
+        <p data-i18n="servicesSub">Practical, dependable work across Dammam for homes, apartments, and shops.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3 data-i18n="s1Title">Electrical & Gypsum</h3>
+          <p data-i18n="s1Desc">Wiring, lighting points, breaker and panel work, plus ceiling gypsum board installation and light point routing.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🔧</div>
+          <h3 data-i18n="s2Title">Plumbing</h3>
+          <p data-i18n="s2Desc">Kitchen, laundry, and bathroom drainage and water supply lines, mixers, water heaters, and leak repairs.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🧱</div>
+          <h3 data-i18n="s3Title">Ceramic & Tiling</h3>
+          <p data-i18n="s3Desc">Floor and wall ceramic tile installation, replacements, and neat finishing for kitchens, bathrooms, and rooms.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">❄️</div>
+          <h3 data-i18n="s4Title">AC / Conditioning</h3>
+          <p data-i18n="s4Desc">Air conditioning installation, servicing, and cooling maintenance across residential and commercial spaces.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🏠</div>
+          <h3 data-i18n="s5Title">Restoration & Waterproofing</h3>
+          <p data-i18n="s5Desc">Home restoration, crack and surface repairs, and roof waterproofing coating for lasting protection.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="videos">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="videosTitle">On-Site Work Videos</h2>
+        <p data-i18n="videosSub">Real work clips from active sites in Dammam.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="video-card">
+          <div class="video-box">
+            <video controls playsinline preload="metadata">
+              <source src="video_3.mp4" type="video/mp4">
+            </video>
+            <div class="video-err" data-err-for="video_3.mp4">File not found or unsupported format: video_3.mp4</div>
+          </div>
+          <div class="video-body">
+            <h3 data-i18n="v1Title">Gypsum Ceiling & Electrical Points</h3>
+            <p data-i18n="v1Desc">Ceiling gypsum work and electrical wiring routing on site.</p>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-box">
+            <video controls playsinline preload="metadata">
+              <source src="video_2.mp4" type="video/mp4">
+            </video>
+            <div class="video-err" data-err-for="video_2.mp4">File not found or unsupported format: video_2.mp4</div>
+          </div>
+          <div class="video-body">
+            <h3 data-i18n="v2Title">Kitchen, Laundry & Bathroom Plumbing</h3>
+            <p data-i18n="v2Desc">Drainage, water supply pipes, mixers, and heater connections.</p>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-box">
+            <video controls playsinline preload="metadata">
+              <source src="video_1.mp4" type="video/mp4">
+            </video>
+            <div class="video-err" data-err-for="video_1.mp4">File not found or unsupported format: video_1.mp4</div>
+          </div>
+          <div class="video-body">
+            <h3 data-i18n="v3Title">Roof Waterproofing Coating</h3>
+            <p data-i18n="v3Desc">Applying protective waterproofing coating on roof surfaces in Dammam.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="location">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="locTitle">Service Area & Direct Contact</h2>
+        <p data-i18n="locSub">Serving customers throughout Dammam, Kingdom of Saudi Arabia.</p>
+      </div>
+
+      <div class="coverage-box">
+        <div>
+          <h3 data-i18n="contactHeading">Contact Details</h3>
+          <ul class="info-list">
+            <li><strong data-i18n="lblName">Name:</strong> <span data-i18n="valName">Eng. Abu Ahmad</span></li>
+            <li><strong data-i18n="lblArea">Coverage:</strong> <span data-i18n="valArea">All of Dammam, Saudi Arabia</span></li>
+            <li><strong data-i18n="lblPhone">Mobile / WhatsApp:</strong> <a href="tel:+966597889019">0597889019 (+966597889019)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p style="color: var(--muted); margin-bottom: 14px;" data-i18n="mapNote">
+            Need work done anywhere in Dammam? Tap below to message directly on WhatsApp or open the shared location pin.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-wa" href="https://wa.me/966597889019" target="_blank" rel="noopener" data-i18n="waBtn">WhatsApp Now</a>
+            <a class="btn btn-call" href="https://maps.app.goo.gl/oq5hA8EhmtDQAUvi7" target="_blank" rel="noopener" data-i18n="mapBtn">Open Map Pin</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" data-i18n="footerText">
+      Eng. Abu Ahmad • Electrical, Plumbing, Ceramic, AC & Restoration — Dammam, Saudi Arabia
+    </div>
+  </footer>
+
+  <a class="float-wa" href="https://wa.me/966597889019" target="_blank" rel="noopener" data-i18n="floatWa">
+    WhatsApp
+  </a>
+
+  <script>
+    const translations = {
+      en: {
+        dir: "ltr",
+        brandTitle: "ENG. ABU AHMAD",
+        brandSub: "All Dammam • Maintenance & Restoration",
+        badge: "Dammam, Saudi Arabia • Full City Coverage",
+        heroTitle: "Reliable Electrical, Plumbing, Ceramic, AC & Restoration in Dammam",
+        heroDesc: "Direct, hands-on home and commercial maintenance across all of Dammam—from gypsum and electrical wiring to water supply/drainage piping and roof waterproofing.",
+        waBtn: "WhatsApp Now",
+        callBtn: "Call +966 59 788 9019",
+        profileName: "Eng. Abu Ahmad",
+        profileLoc: "Dammam, Kingdom of Saudi Arabia",
+        servicesTitle: "Core Services",
+        servicesSub: "Practical, dependable work across Dammam for homes, apartments, and shops.",
+        s1Title: "Electrical & Gypsum",
+        s1Desc: "Wiring, lighting points, breaker and panel work, plus ceiling gypsum board installation and light point routing.",
+        s2Title: "Plumbing",
+        s2Desc: "Kitchen, laundry, and bathroom drainage and water supply lines, mixers, water heaters, and leak repairs.",
+        s3Title: "Ceramic & Tiling",
+        s3Desc: "Floor and wall ceramic tile installation, replacements, and neat finishing for kitchens, bathrooms, and rooms.",
+        s4Title: "AC / Conditioning",
+        s4Desc: "Air conditioning installation, servicing, and cooling maintenance across residential and commercial spaces.",
+        s5Title: "Restoration & Waterproofing",
+        s5Desc: "Home restoration, crack and surface repairs, and roof waterproofing coating for lasting protection.",
+        videosTitle: "On-Site Work Videos",
+        videosSub: "Real work clips from active sites in Dammam.",
+        v1Title: "Gypsum Ceiling & Electrical Points",
+        v1Desc: "Ceiling gypsum work and electrical wiring routing on site.",
+        v2Title: "Kitchen, Laundry & Bathroom Plumbing",
+        v2Desc: "Drainage, water supply pipes, mixers, and heater connections.",
+        v3Title: "Roof Waterproofing Coating",
+        v3Desc: "Applying protective waterproofing coating on roof surfaces in Dammam.",
+        locTitle: "Service Area & Direct Contact",
+        locSub: "Serving customers throughout Dammam, Kingdom of Saudi Arabia.",
+        contactHeading: "Contact Details",
+        lblName: "Name:",
+        valName: "Eng. Abu Ahmad",
+        lblArea: "Coverage:",
+        valArea: "All of Dammam, Saudi Arabia",
+        lblPhone: "Mobile / WhatsApp:",
+        mapNote: "Need work done anywhere in Dammam? Tap below to message directly on WhatsApp or open the shared location pin.",
+        mapBtn: "Open Map Pin",
+        footerText: "Eng. Abu Ahmad • Electrical, Plumbing, Ceramic, AC & Restoration — Dammam, Saudi Arabia",
+        floatWa: "WhatsApp"
+      },
+      ur: {
+        dir: "rtl",
+        brandTitle: "انجینئر ابو احمد",
+        brandSub: "پورے دمام میں سروس • مینٹیننس اور ریسٹوریشن",
+        badge: "دمام، سعودی عرب • پورے دمام میں سروس",
+        heroTitle: "دمام میں الیکٹریکل، پلمبنگ، سیرامک، اے سی اور ریسٹوریشن کا قابلِ اعتماد کام",
+        heroDesc: "پورے دمام میں گھروں اور کمرشل جگہوں کے لیے براہِ راست کام—جپسم اور وائرنگ سے لے کر پلمبنگ پائپ لائنز اور چھت کی واٹر پروفنگ تک۔",
+        waBtn: "واٹس ایپ پر رابطہ کریں",
+        callBtn: "کال کریں 0597889019",
+        profileName: "انجینئر ابو احمد",
+        profileLoc: "دمام، مملکتِ سعودی عرب",
+        servicesTitle: "اہم سروسز",
+        servicesSub: "گھروں، اپارٹمنٹس اور دکانوں کے لیے پورے دمام میں معیاری کام۔",
+        s1Title: "الیکٹریکل اور جپسم",
+        s1Desc: "وائرنگ، لائٹ پوائنٹس، بریکر اور پینل کا کام، ساتھ ہی چھت کے جپسم بورڈ اور لائٹنگ کی فٹنگ۔",
+        s2Title: "پلمبنگ (سباكة)",
+        s2Desc: "کچن، لانڈری اور باتھ روم کے ڈرینج اور پانی کے پائپ، مکسرز، ہیٹر اور لیکج کی مرمت۔",
+        s3Title: "سیرامک اور ٹائلز",
+        s3Desc: "فرش اور دیوار کی سیرامک ٹائلز لگانا، تبدیلی اور کچن و باتھ روم کی صفائی سے فنشنگ۔",
+        s4Title: "اے سی / کنڈیشننگ",
+        s4Desc: "اے سی لگانا، سروس اور کولنگ کی دیکھ بھال گھریلو و کمرشل مقامات پر۔",
+        s5Title: "ریسٹوریشن اور واٹر پروفنگ",
+        s5Desc: "گھر کی مرمت، دراڑوں اور سطح کی بحالی، اور چھت کی واٹر پروفنگ کوٹنگ۔",
+        videosTitle: "کام کی لائیو ویڈیوز",
+        videosSub: "دمام میں جاری کام کی اصل ویڈیوز۔",
+        v1Title: "جپسم سیلنگ اور الیکٹریکل پوائنٹس",
+        v1Desc: "سائٹ پر سیلنگ جپسم اور الیکٹرک وائرنگ کا کام۔",
+        v2Title: "کچن، لانڈری اور باتھ روم پلمبنگ",
+        v2Desc: "ڈرینج، واٹر سپلائی پائپ، مکسرز اور ہیٹر کنکشن۔",
+        v3Title: "چھت کی واٹر پروفنگ کوٹنگ",
+        v3Desc: "دمام میں چھت کی سطح پر واٹر پروفنگ کوٹنگ لگانے کا کام۔",
+        locTitle: "سروس ایریا اور براہِ راست رابطہ",
+        locSub: "پورے دمام، سعودی عرب میں سروس دستیاب ہے۔",
+        contactHeading: "رابطے کی تفصیلات",
+        lblName: "نام:",
+        valName: "انجینئر ابو احمد",
+        lblArea: "علاقہ:",
+        valArea: "پورا دمام، سعودی عرب",
+        lblPhone: "موبائل / واٹس ایپ:",
+        mapNote: "دمام میں کہیں بھی کام کروانا ہو تو واٹس ایپ پر میسج کریں یا لوکیشن پن کھولیں۔",
+        mapBtn: "میپ لوکیشن کھولیں",
+        footerText: "انجینئر ابو احمد • الیکٹریکل، پلمبنگ، سیرامک، اے سی اور ریسٹوریشن — دمام، سعودی عرب",
+        floatWa: "واٹس ایپ"
+      },
+      ar: {
+        dir: "rtl",
+        brandTitle: "مهندس أبو أحمد",
+        brandSub: "جميع أحياء الدمام • صيانة وترميم",
+        badge: "الدمام، المملكة العربية السعودية • تغطية كاملة للدمام",
+        heroTitle: "كهرباء، سباكة، سيراميك، تكييف وترميم في الدمام",
+        heroDesc: "أعمال صيانة وترميم مباشرة في جميع أنحاء الدمام للمنازل والمحلات، من الجبس والتمديدات الكهربائية إلى السباكة والعزل المائي للأسطح.",
+        waBtn: "تواصل عبر واتساب",
+        callBtn: "اتصال 0597889019",
+        profileName: "مهندس أبو أحمد",
+        profileLoc: "الدمام، المملكة العربية السعودية",
+        servicesTitle: "الخدمات الأساسية",
+        servicesSub: "أعمال عملية وموثوقة في الدمام للمنازل والشقق والمنشآت.",
+        s1Title: "كهرباء وجبس",
+        s1Desc: "تمديدات كهربائية، نقاط إنارة، قواطع ولوحات، بالإضافة إلى تركيب الجبس وتجهيز نقاط الإضاءة.",
+        s2Title: "سباكة",
+        s2Desc: "تمديدات الصرف والتغذية للمطبخ والغسيل والحمام، الخلاطات، السخانات، وإصلاح التسريبات.",
+        s3Title: "سيراميك وبلاط",
+        s3Desc: "تركيب بلاط وسيراميك الأرضيات والجدران وتبديل التالف بتشطيب متقن.",
+        s4Title: "تكييف",
+        s4Desc: "تركيب وصيانة وتنظيف المكيفات ومتابعة التبريد للمنازل والمحلات.",
+        s5Title: "ترميم وعزل مائي",
+        s5Desc: "ترميم المنازل، معالجة التشققات والأسطح، وعزل الأسطح لحماية تدوم.",
+        videosTitle: "فيديوهات من مواقع العمل",
+        videosSub: "مقاطع حقيقية من أعمال منفذة في الدمام.",
+        v1Title: "جبس سقف ونقاط كهرباء",
+        v1Desc: "أعمال الجبس وتمديد الأسلاك الكهربائية في الموقع.",
+        v2Title: "سباكة المطبخ والغسيل والحمام",
+        v2Desc: "مواسير الصرف والتغذية وال mixers والسخانات.",
+        v3Title: "عزل مائي للأسطح",
+        v3Desc: "تطبيق مادة العزل المائي على أسطح المنازل في الدمام.",
+        locTitle: "نطاق الخدمة والتواصل المباشر",
+        locSub: "نخدم جميع أحياء الدمام في المملكة العربية السعودية.",
+        contactHeading: "بيانات التواصل",
+        lblName: "الاسم:",
+        valName: "مهندس أبو أحمد",
+        lblArea: "نطاق العمل:",
+        valArea: "جميع أنحاء الدمام، السعودية",
+        lblPhone: "الجوال / واتساب:",
+        mapNote: "تحتاج خدمة صيانة أو ترميم في أي مكان بالدمام؟ راسلنا مباشرة عبر واتساب أو افتح الموقع على الخريطة.",
+        mapBtn: "فتح الموقع على الخريطة",
+        footerText: "مهندس أبو أحمد • كهرباء، سباكة، سيراميك، تكييف وترميم — الدمام، المملكة العربية السعودية",
+        floatWa: "واتساب"
+      }
+    };
+
+    const buttons = document.querySelectorAll(".lang-btn");
+
+    function setLanguage(lang) {
+      const data = translations[lang] || translations.en;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = data.dir;
+
+      document.body.classList.remove("lang-en", "lang-ur", "lang-ar");
+      document.body.classList.add(`lang-${lang}`);
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (data[key] !== undefined) {
+          el.textContent = data[key];
+        }
+      });
+
+      buttons.forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+      });
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setLanguage(btn.getAttribute("data-lang"));
+      });
+    });
+
+    document.querySelectorAll(".video-card video").forEach((vid) => {
+      const srcEl = vid.querySelector("source");
+      const fileName = srcEl ? srcEl.getAttribute("src") : "";
+      const errBox = vid.parentElement.querySelector(".video-err");
+      vid.addEventListener("error", () => {
+        if (errBox) errBox.style.display = "block";
+      }, true);
+      if (srcEl) {
+        srcEl.addEventListener("error", () => {
+          if (errBox) errBox.style.display = "block";
+        });
+      }
+      vid.dataset.file = fileName;
+    });
+
+    setLanguage("en");
+  </script>
+</body>
+</html>
